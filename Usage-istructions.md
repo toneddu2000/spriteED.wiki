@@ -16,4 +16,23 @@ assets/sprites/ is the main folder that MUST be created inside game folder. Insi
 * assets/sprites/npc - npc images (Non Player Characters), dynamic entities that must have an .act file to be used.
 
 ## Act file
-Act file is a text file that describes the entity
+Act file is a text file that describes the behaviour of the entity. Act file must be created in a folder with th entity name. For example:
+assets/sprites/npc/grunt.png - this is the ent image shown in editor
+assets/sprites/npc/grunt/grunt/grunt.act this is the .act file used to read behaviour
+
+Example .act file (do not add the // comments)
+idle:9 // idle animation has 10 frames (0-9)
+walk:9
+attack:5
+speed:0.3 // character speed
+health:2 // character health
+damage:1 // character weapon damage
+aggr:2 //character ostility: > 0 will hunt player
+
+## Artwork editor
+Clicking on the canvas icon in editor will switch to Artwork editor. You will see some sample colors to use. Feel free to add as many color as you want rebuilding the source. Add entity in defscustom.c like this:
+entity menuPalRedRubin; Then in Menu_Init function in menu.c file add, after menuPalBrownVeryDark call, at new line: 
+menuPalRedRubin CUI_ButtonPalette(menuPalBrownDark,[0.912,0.014,0.207]);
+Recompile src using fteqccgui.exe or fteqcc.exe and next time you'll see red rubin color palett button in your artwork editor scene.
+Saved artworks are saved in data/artworks
+
